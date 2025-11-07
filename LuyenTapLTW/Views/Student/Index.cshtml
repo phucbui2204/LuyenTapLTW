@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+}
+@{
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create Student</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Ngành</th>
+            <th>Giới tính</th>
+            <th>Hệ</th>
+            <th>Địa chỉ</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.DateOfBirth.ToString("dd/MM/yyyy")</td>
+                    <td>
+                    @switch (s.Branch)
+                    {
+                        case Branch.IT:
+                        @:CNTT; 
+                        break;
+                            case Branch.BE:
+                        @:Kinh tế; 
+                        break;
+                            case Branch.CE:
+                        @:Công trình; 
+                        break;
+                            case Branch.EE:
+                        @:Điện - Điện tử; 
+                        break;
+                        default:
+                            @s.Branch.ToString()
+                            ; break;
+                    }
+                    </td>
+                            <td>@(s.Gender == Gender.Male ? "Nam" : "Nữ")</td>
+                    <td>@(s.IsRegular ? "Chính quy" : "Phi chính quy")</td>
+                    <td>@s.Address</td>
+                    <td>@s.Email</td>
+                </tr>
+        }
+    </tbody>
+</table>
+@section Scripts
+{
+    <Script>
+		var table = document.querySelector("table");
+        table.onclick = function onTableClick()
+        {
+            table.style = "background-color: yellow;"
+        }
+    </Script>
+}
+}

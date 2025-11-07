@@ -1,0 +1,64 @@
+﻿@model LuyenTapLTW.Models.Student
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post" class="form">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="Họ tên" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" placeholder="Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" class="form-control" placeholder="Password" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Branch"></label>
+        <select asp-for="Branch" class="form-control" asp-items="ViewBag.AllBranches"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IsRegular"></label>
+        <input asp-for="IsRegular" type="checkbox" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateOfBirth"></label>
+        <input asp-for="DateOfBirth" class="form-control" type="date" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Address"></label>
+        <textarea asp-for="Address" class="form-control" placeholder="Địa chỉ"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Giới tính</label><br />
+        @foreach (SelectListItem g in ViewBag.AllGenders as List<SelectListItem>)
+        {
+                <label class="radio-inline mr-2">
+                    <input type="radio" name="Gender" value="@g.Value" @(g.Value == ((int)Model.Gender).ToString() ? "checked" : "") />
+                @g.Text
+                </label>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}
